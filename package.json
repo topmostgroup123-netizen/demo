@@ -1,0 +1,12 @@
+{
+  "name": "unit-converter-demo",
+  "version": "1.0.0",
+  "description": "Simple unit converter for Render deployment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

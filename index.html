@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+    .container { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 500px; width: 100%; }
+    h1 { text-align: center; color: #333; margin-bottom: 30px; }
+    .converter { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 5px; color: #555; font-weight: bold; }
+    input, select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+    input:focus, select:focus { outline: none; border-color: #667eea; }
+    .row { display: flex; gap: 10px; margin-bottom: 20px; }
+    .row > div { flex: 1; }
+    .result { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; font-size: 24px; font-weight: bold; color: #667eea; margin-top: 20px; }
+    button { width: 100%; padding: 12px; background: #667eea; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+    button:hover { background: #5568d3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Unit Converter</h1>
+    <div class="converter">
+      <label>Value</label>
+      <input type="number" id="value" placeholder="Enter value" oninput="convert()">
+    </div>
+    <div class="row">
+      <div>
+        <label>From</label>
+        <select id="from" onchange="convert()">
+          <option value="mm">Millimeters (mm)</option>
+          <option value="cm">Centimeters (cm)</option>
+          <option value="m" selected>Meters (m)</option>
+          <option value="km">Kilometers (km)</option>
+          <option value="in">Inches (in)</option>
+          <option value="ft">Feet (ft)</option>
+        </select>
+      </div>
+      <div>
+        <label>To</label>
+        <select id="to" onchange="convert()">
+          <option value="mm">Millimeters (mm)</option>
+          <option value="cm" selected>Centimeters (cm)</option>
+          <option value="m">Meters (m)</option>
+          <option value="km">Kilometers (km)</option>
+          <option value="in">Inches (in)</option>
+          <option value="ft">Feet (ft)</option>
+        </select>
+      </div>
+    </div>
+    <button onclick="swap()">Swap Units</button>
+    <div class="result" id="result">0 cm</div>
+  </div>
+
+  <script>
+    const units = {
+      mm: 0.001,
+      cm: 0.01,
+      m: 1,
+      km: 1000,
+      in: 0.0254,
+      ft: 0.3048
+    };
+
+    function convert() {
+      const val = parseFloat(document.getElementById('value').value) || 0;
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      const result = val * units[from] / units[to];
+      document.getElementById('result').textContent = result.toFixed(4) + ' ' + to;
+    }
+
+    function swap() {
+      const from = document.getElementById('from');
+      const to = document.getElementById('to');
+      const temp = from.value;
+      from.value = to.value;
+      to.value = temp;
+      convert();
+    }
+
+    convert();
+  </script>
+</body>
+</html>
